@@ -20,7 +20,7 @@ const NAV: Record<string, NavItem[]> = {
     { label: 'Projects', to: '/projects', phase: 'Phase 4' },
     { label: 'Requisitions', to: '/requisitions', phase: 'Phase 5' },
     { label: 'Reports', to: '/reports', phase: 'Phase 10' },
-    { label: 'People', to: '/people', phase: 'Phase 2' },
+    { label: 'People', to: '/people', phase: null },
   ],
   LAB_ADMIN: [
     { label: 'Overview', to: '/', phase: null },
@@ -28,7 +28,7 @@ const NAV: Record<string, NavItem[]> = {
     { label: 'Projects', to: '/projects', phase: 'Phase 4' },
     { label: 'Approvals', to: '/requisitions', phase: 'Phase 5' },
     { label: 'Reports', to: '/reports', phase: 'Phase 10' },
-    { label: 'People', to: '/people', phase: 'Phase 2' },
+    { label: 'People', to: '/people', phase: null },
   ],
   PROJECT_LEAD: [
     { label: 'Overview', to: '/', phase: null },

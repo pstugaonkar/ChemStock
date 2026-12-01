@@ -6,6 +6,7 @@ type AuthState = {
   loading: boolean
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
+  refreshProfile: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -42,6 +43,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout: async () => {
         await logoutRequest()
         setUser(null)
+      },
+      refreshProfile: async () => {
+        setUser(await loadProfile())
       },
     }),
     [user, loading],

@@ -201,6 +201,10 @@ def load_me(db: Session, user_id: uuid.UUID) -> MeResponse:
     )
 
 
+def revoke_user_sessions(db: Session, user_id: uuid.UUID) -> None:
+    _revoke_all(db, user_id, datetime.now(timezone.utc))
+
+
 def _revoke_all(db: Session, user_id: uuid.UUID, now: datetime) -> None:
     tokens = db.scalars(
         select(RefreshToken).where(RefreshToken.user_id == user_id, RefreshToken.revoked_at.is_(None))

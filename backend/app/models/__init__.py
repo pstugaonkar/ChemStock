@@ -1,3 +1,4 @@
+from app.models.audit import AuditLog
 from app.models.base import Base
 from app.models.identity import (
     Laboratory,
@@ -14,6 +15,7 @@ from app.models.identity import (
 )
 
 __all__ = [
+    "AuditLog",
     "Base",
     "Laboratory",
     "Organization",

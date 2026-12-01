@@ -1,3 +1,3 @@
-from app.api.v1.routes import auth, health
+from app.api.v1.routes import auth, directory, health
 
-__all__ = ["auth", "health"]
+__all__ = ["auth", "directory", "health"]

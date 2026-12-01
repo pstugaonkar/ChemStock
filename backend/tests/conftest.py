@@ -64,6 +64,7 @@ def db(migrated: str) -> Generator[Session, None, None]:
                 text(
                     """
                     TRUNCATE TABLE
+                      audit_logs,
                       refresh_tokens,
                       project_members,
                       projects,

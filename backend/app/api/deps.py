@@ -13,6 +13,15 @@ from app.schemas.auth import MeResponse
 _bearer = HTTPBearer(auto_error=False)
 
 
+def require_any_permission(*codes: str):
+    def checker(current: MeResponse = Depends(get_current_user)) -> MeResponse:
+        if current.organization is None or not any(code in current.permissions for code in codes):
+            raise AppError("FORBIDDEN", "You do not have access to this action.", 403)
+        return current
+
+    return checker
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
     db: Session = Depends(get_db),
