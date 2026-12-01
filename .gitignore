@@ -1,0 +1,12 @@
+.tools/
+.local/
+.env
+backend/.env
+backend/.venv/
+web/node_modules/
+web/dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.mypy_cache/
+.ruff_cache/
